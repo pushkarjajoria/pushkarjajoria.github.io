@@ -30,6 +30,7 @@ If you are interested in this spaceâ€”maybe as a thesis student or collaboratorâ
 News
 ======
 
+* Our paper **What matters in a bridge? Analysing Bridge Networks for Molecular Property Prediction** was presented at the ML4Molecules workshop at [NeurIPS 2026](https://neurips.cc/virtual/2026/loc/paris/177486) in Paris. (December 2026)
 * Our paper on **Audio-Lyrics Alignment Dataset for Italian Arias** has been accepted at LREC 2026, Palma de Mallorca. (May 2026)
 * I presented **Text Conditioned Symbolic Drumbeat Generation Using Latent Diffusion Models** at SMC 2025 in Graz, Austria. (July 2025)
 * I gave a seminar on **Graph Neural Networks for Molecular Property Prediction** at Saarland University. (2025)

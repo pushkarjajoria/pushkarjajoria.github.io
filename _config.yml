@@ -29,7 +29,8 @@ author:
   location         : "Saarbrücken, Germany"
   employer         : "Saarland University"
   uri              : https://www.lsv.uni-saarland.de/people/pushkar-jajoria/
-  email            :
+  uri_label        : "Research Group Page"
+  email            : "pjajoria[at]lsv dot uni-saarland dot de"
 
   # Academic websites
   academia         :

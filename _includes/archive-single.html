@@ -12,8 +12,9 @@
   {% assign title = post.title %}
 {% endif %}
 
+{% assign post_slug = post.url | split: "/" | last %}
 <div class="{{ include.type | default: "list" }}__item">
-  <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
+  <article class="archive__item" id="{{ post_slug }}" data-highlight="{{ post_slug }}{% if post.highlight_tag %} {{ post.highlight_tag }}{% endif %}" itemscope itemtype="http://schema.org/CreativeWork">
     {% if include.type == "grid" and teaser %}
       <div class="archive__item-teaser">
         <img src=

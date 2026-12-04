@@ -1,0 +1,59 @@
+<!-- Shareable paper highlight: /publications/?highlight=<tag-or-slug> -->
+<style>
+  .archive__item[data-highlight] { scroll-margin-top: 2em; }
+  .archive__item.is-highlighted {
+    background: rgba(240, 173, 78, 0.14);
+    border-left: 4px solid #e8a33d;
+    border-radius: 4px;
+    padding: 0.6em 1em 0.8em 1em;
+    margin: 0.5em 0;
+  }
+  .archive__item.is-highlighted .highlight-badge {
+    display: inline-block;
+    font-size: 0.65em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    background: #e8a33d;
+    color: #ffffff;
+    border-radius: 3px;
+    padding: 0.15em 0.5em;
+    margin-right: 0.5em;
+  }
+</style>
+<script>
+  (function () {
+    function run() {
+      var params = new URLSearchParams(window.location.search);
+      var wanted = (params.get('highlight') || params.get('paper') || '').toLowerCase();
+      if (!wanted) { return; }
+
+      var items = document.querySelectorAll('.archive__item[data-highlight]');
+      var match = null;
+      for (var i = 0; i < items.length; i++) {
+        var tags = (items[i].getAttribute('data-highlight') || '').toLowerCase().split(/\s+/);
+        for (var j = 0; j < tags.length; j++) {
+          if (tags[j] && (tags[j] === wanted || tags[j].indexOf(wanted) !== -1)) { match = items[i]; break; }
+        }
+        if (match) { break; }
+      }
+      if (!match) { return; }
+
+      match.classList.add('is-highlighted');
+      var title = match.querySelector('.archive__item-title');
+      if (title && !title.querySelector('.highlight-badge')) {
+        var badge = document.createElement('span');
+        badge.className = 'highlight-badge';
+        badge.textContent = 'Shared with you';
+        title.insertBefore(badge, title.firstChild);
+      }
+      match.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', run);
+    } else {
+      run();
+    }
+  })();
+</script>
